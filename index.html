@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offline Media Converter</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <h1>Offline Media Converter</h1>
+      <button id="themeToggle" class="secondary" title="Toggle Dark Mode">Dark Mode</button>
+    </header>
+
+    <div id="dropZone" class="drop-zone">
+      <p>Drag & drop audio or video files here, or</p>
+      <input type="file" id="fileInput" accept="video/*,audio/*" multiple />
+    </div>
+
+    <div class="controls">
+      <select id="formatSelect"></select>
+      <button id="convertBtn" disabled>Convert All</button>
+      <button id="cancelBtn" class="danger" disabled>Cancel</button>
+      <button id="clearBtn" class="secondary" disabled>Clear</button>
+    </div>
+
+    <div id="pluginSettings" class="plugin-settings"></div>
+
+    <div class="trim-bar">
+      <label class="setting-field">
+        Start Time (optional)
+        <input type="text" id="trimStart" placeholder="e.g. 0:15 or 15" />
+      </label>
+      <label class="setting-field">
+        End Time (optional)
+        <input type="text" id="trimEnd" placeholder="e.g. 1:30 or 90" />
+      </label>
+    </div>
+
+    <div class="toggles">
+      <label class="checkbox-row">
+        <input type="checkbox" id="suffixToggle" checked />
+        Append <code>_converted</code> to filename
+      </label>
+      <label class="checkbox-row" id="streamLabel">
+        <input type="checkbox" id="streamToggle" />
+        Stream directly to disk (for 2GB+ videos)
+      </label>
+    </div>
+
+    <!-- Batch Summary Counter -->
+    <div id="batchSummary" class="batch-summary" hidden></div>
+
+    <ul id="queueList" class="queue-list"></ul>
+  </main>
+  
+  <!-- 1. Offline Libraries -->
+  <script src="lib/mediabunny.cjs"></script>
+  <script src="lib/mediabunny-mp3-encoder.js"></script>
+  <script src="lib/mediabunny-flac-encoder.js"></script>
+  <script src="lib/mediabunny-aac-encoder.js"></script>
+
+
+  <!-- 2. Plugin Registry -->
+  <script src="js/registry.js"></script>
+
+  <!-- 3. Video Format Plugins -->
+  <script src="js/plugins/video/mp4.js"></script>
+  <script src="js/plugins/video/webm.js"></script>
+  <script src="js/plugins/video/mov.js"></script>
+  <script src="js/plugins/video/mkv.js"></script>
+
+  <!-- 4. Audio Format Plugins -->
+  <script src="js/plugins/audio/m4a.js"></script>
+  <script src="js/plugins/audio/mp3.js"></script>
+  <script src="js/plugins/audio/ogg.js"></script>
+  <script src="js/plugins/audio/flac.js"></script>
+  <script src="js/plugins/audio/wav.js"></script>
+
+  <!-- 5. Core Engine & UI -->
+  <script src="js/converter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+Thumbs.db
+.DS_Store
+
+# Common editor and operating-system temporary files
+*.tmp
+*.temp
+*~
+.vscode/*.log
+.idea/
+
+# Conversion and debug artifacts
+*.converted
+*.log

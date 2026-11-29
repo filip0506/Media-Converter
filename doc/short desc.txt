@@ -1,0 +1,4 @@
+100% offline, zero-server, plugin-based audio & video converter running directly in your browser via WebCodecs and Mediabunny.
+
+
+(Optional GitHub Topics/Tags to add: media-converter, offline-first, webcodecs, vanilla-javascript, audio-converter, video-converter, plugin-architecture)

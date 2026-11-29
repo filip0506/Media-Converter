@@ -1,0 +1,22 @@
+Review and format the entire project structure and codebase for this 100% offline, zero-server, plugin-based media converter (index.html, css/style.css, js/registry.js, js/converter.js, js/app.js, and all files under js/plugins/).
+Strict Code Style & Formatting Rules:
+1. Allman Brace Style (JavaScript): Never write single-line if, else, for, while, or function blocks without braces. Always put opening { and closing } braces on their own new lines, like this:javascript
+if (!clean)
+{
+  return null;
+}
+
+2. Expanded Multi-Line CSS (css/style.css): Never write single-line CSS rules (e.g., .box { color: red; padding: 1rem; }). Put every selector's { and } on their own lines, with one property per line, like this:css
+.box
+{
+  color: red;
+  padding: 1rem;
+}
+
+3. Readability & Maintainability: Keep every file short, simple, well-commented, and easy to read, understand, and modify. Avoid clever one-liners or nested ternary operators.
+Tasks to Perform:
+1. Reformat All Files: Apply the Allman brace style to every .js file (js/registry.js, js/converter.js, js/app.js, and js/plugins/**) and expand every rule in css/style.css. Leave lib/*.cjs completely untouched.
+2. Code & Bug Audit: Check for any edge cases, missing error handling, memory leaks (e.g., unrevoked object URLs or unclosed streams), or browser compatibility issues when running directly over file:// in Firefox and Chromium browsers.
+3. Plugin Consistency: Verify that all 9 format plugins in js/plugins/video/ and js/plugins/audio/ follow the exact same FormatRegistry schema and match the <script> tags in index.html.
+4. Documentation & Repo Readiness: Ensure README.md accurately reflects the current folder tree and features, verify that LICENSE uses Apache License 2.0, and create a clean .gitignore (ignoring OS files like Thumbs.db and .DS_Store, plus editor temp files—while keeping lib/*.cjs tracked so the repo works offline out of the box).
+5. Strict Architecture Constraints: Do not introduce any build tools, npm dependencies, ES modules (type="module"), or localStorage usage.
