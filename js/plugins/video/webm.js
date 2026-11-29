@@ -1,3 +1,4 @@
+// WebM format plugin: VP9 video and Opus audio with Web-compatible quality presets.
 FormatRegistry.register({
   id: 'webm',
   category: 'video',

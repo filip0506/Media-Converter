@@ -1,3 +1,4 @@
+// MP3 format plugin: requires the local offline MP3 encoder bundle.
 MediabunnyMp3Encoder.registerMp3Encoder();
 
 FormatRegistry.register({

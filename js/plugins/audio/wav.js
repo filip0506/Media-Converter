@@ -1,3 +1,4 @@
+// WAV format plugin: uncompressed audio without bitrate settings.
 FormatRegistry.register({
   id: 'wav',
   category: 'audio',

@@ -1,3 +1,4 @@
+// FLAC format plugin: lossless audio without bitrate settings.
 MediabunnyFlacEncoder.registerFlacEncoder();
 
 FormatRegistry.register({

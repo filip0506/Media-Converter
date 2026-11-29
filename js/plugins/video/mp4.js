@@ -1,3 +1,4 @@
+// MP4 format plugin: H.264 video and AAC audio with in-memory BufferTarget output.
 FormatRegistry.register({
   id: 'mp4',
   category: 'video',

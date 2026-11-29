@@ -1,3 +1,4 @@
+// MOV format plugin: QuickTime container using the shared video preset options.
 FormatRegistry.register({
   id: 'mov',
   category: 'video',

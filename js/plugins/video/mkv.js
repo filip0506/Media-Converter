@@ -1,3 +1,4 @@
+// MKV format plugin: Matroska container using the shared video preset options.
 FormatRegistry.register({
   id: 'mkv',
   category: 'video',

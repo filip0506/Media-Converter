@@ -1,3 +1,4 @@
+// M4A format plugin: AAC audio in an MP4 container.
 FormatRegistry.register({
   id: 'm4a',
   category: 'audio',

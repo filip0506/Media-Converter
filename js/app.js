@@ -19,7 +19,7 @@ let activeConversion = null;
 let isCancelled = false;
 let fallbackId = 0;
 
-// Theme toggle (stateless, matches OS preference on load)
+// Theme state is intentionally not persisted: this keeps the app stateless and fully offline.
 function applyTheme(dark)
 {
   document.body.classList.toggle('dark', dark);
@@ -87,6 +87,7 @@ function parseTime(str)
 
 function createQueueId()
 {
+  // randomUUID is unavailable in some file:// browser contexts, so use a stable fallback locally.
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
   {
     return crypto.randomUUID();
@@ -268,6 +269,7 @@ function updateButtons(isBusy = false)
 
 function triggerDownload(blob, filename)
 {
+  // Revoke the temporary download URL after the browser has started the download.
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -399,6 +401,7 @@ convertBtn.addEventListener('click', async () =>
 
       if (result.streamed)
       {
+        // Closing commits the selected file; aborting below removes partial output after failures.
         await writableStream.close();
         streamedSaveCompleted = true;
         statusEl.textContent = 'Saved to disk';

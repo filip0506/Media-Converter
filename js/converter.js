@@ -1,3 +1,4 @@
+// Register the optional AAC encoder when this browser bundle provides it.
 if (window.MediabunnyAacEncoder)
 {
   MediabunnyAacEncoder.registerAacEncoder();
@@ -18,7 +19,7 @@ async function convertWithPlugin(file, pluginId, config = {})
 
   const output = plugin.createOutput(config.settings || {});
 
-  // If streaming to disk, replace BufferTarget with StreamTarget
+  // Streaming avoids retaining the complete output in memory on supported Chromium browsers.
   if (config.writableStream)
   {
     output.target = new Mediabunny.StreamTarget(config.writableStream, {
@@ -44,6 +45,7 @@ async function convertWithPlugin(file, pluginId, config = {})
   const hasTrim = Object.keys(trim).length > 0;
   if (hasTrim)
   {
+    // Trimming changes frame boundaries, so retained tracks must be transcoded rather than copied.
     if (!extraOptions.video?.discard)
     {
       extraOptions.video = { ...(extraOptions.video || {}), forceTranscode: true };
@@ -88,6 +90,7 @@ async function convertWithPlugin(file, pluginId, config = {})
     return { streamed: true };
   }
 
+  // In-memory conversion produces a download Blob and preserves the source filename stem.
   const blob = new Blob([output.target.buffer], { type: plugin.mimeType });
   const suffix = config.useSuffix ? '_converted' : '';
   const outputName = file.name.replace(/\.[^/.]+$/, '') + suffix + '.' + plugin.extension;

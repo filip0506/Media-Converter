@@ -1,3 +1,4 @@
+// Ogg format plugin: Opus audio in an Ogg container.
 FormatRegistry.register({
   id: 'ogg',
   category: 'audio',

@@ -1,3 +1,4 @@
+// Central plugin registry and shared presets used by every format plugin.
 window.FormatRegistry = (() =>
 {
   const plugins = new Map();
