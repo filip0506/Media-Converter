@@ -20,10 +20,6 @@ A fast, **100% offline**, zero-server audio and video converter that runs direct
 ```text
 media-converter/
 ├── index.html
-├── LICENSE
-├── NOTICE
-├── README.md
-├── .gitignore
 ├── css/
 │   └── style.css
 ├── lib/
